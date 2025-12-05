@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MicroKind — Small Acts, Big Difference</title>
+<style>
+  :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;sans-serif;line-height:1.5}
+  body{margin:0;padding:1rem;max-width:900px;margin-left:auto;margin-right:auto;color:#111;background:#f8fafc}
+  header,main,footer{display:block}
+  header{padding:1rem 0}
+  h1{margin:.25rem 0;font-size:1.6rem}
+  .lead{color:#334155}
+  nav a{margin-right:.5rem}
+  .card{background:#fff;border-radius:10px;padding:1rem;margin:1rem 0;box-shadow:0 2px 8px rgba(16,24,40,0.06)}
+  button{padding:.5rem .8rem;border-radius:8px;border:1px solid #0f172a;background:#0ea5a4;color:#fff;cursor:pointer}
+  button[aria-pressed="true"]{background:#047b7a}
+  .muted{color:#475569;font-size:.95rem}
+  label{display:block;margin-bottom:.25rem;font-weight:600}
+  input[type="text"],textarea,select{width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:8px}
+  .grid{display:grid;grid-template-columns:1fr 320px;gap:1rem}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .lessons li{margin:.5rem 0}
+  .small{font-size:.9rem}
+  .story{border-left:3px solid #e2e8f0;padding:.5rem;margin:.5rem 0}
+  .log{font-family:monospace;background:#f1f5f9;padding:.4rem;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{position:static;left:auto;top:auto;width:auto;height:auto;background:#fff;padding:.5rem;border:2px solid #000}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <h1>MicroKind</h1>
+  <p class="lead">Short lessons, tiny challenges, real stories — try small acts of kindness and track what happens.</p>
+  <nav aria-label="Primary">
+    <a href="#lessons">Lessons</a>
+    <a href="#challenge">Micro Challenge</a>
+    <a href="#storywall">Story Wall</a>
+    <a href="#mylogs">My Logs</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="card" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About this project</h2>
+    <p class="muted">MicroKind is a prototype designed for short classroom or personal use: lessons (3–5 minutes), daily micro-challenges, and a place to share brief stories. Evidence shows small, intentional acts can boost well-being for givers and receivers — this site helps you try and record them.</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section id="lessons" class="card" aria-labelledby="lessonsTitle">
+        <h2 id="lessonsTitle">Lessons (3 sample modules)</h2>
+        <ol class="lessons">
+          <li>
+            <h3>Lesson 1: Why Small Acts Matter</h3>
+            <p class="small">Summary: Research shows that brief, repeatable prosocial actions can increase positive emotions and social connection. Activity: Today, give someone a short, genuine compliment and notice the reaction.</p>
+            <details>
+              <summary>Reflection prompt</summary>
+              <p class="muted">Write one sentence about how it felt to give the compliment.</p>
+            </details>
+          </li>
+          <li>
+            <h3>Lesson 2: Listening is Kindness</h3>
+            <p class="small">Summary: Active listening is a simple kindness that improves relationships. Activity: For one conversation today, ask one open question and listen without interrupting for at least 60 seconds.</p>
+            <details><summary>Reflection prompt</summary><p class="muted">How did the speaker respond? One sentence.</p></details>
+          </li>
+          <li>
+            <h3>Lesson 3: Gratitude Micro-Acts</h3>
+            <p class="small">Summary: Saying thank-you or writing a short note increases positive feelings. Activity: Send a quick thank-you message to someone who helped you recently.</p>
+            <details><summary>Reflection prompt</summary><p class="muted">Did the recipient respond? How did it make you feel?</p></details>
+          </li>
+        </ol>
+      </section>
+
+      <section id="challenge" class="card" aria-labelledby="challengeTitle">
+        <h2 id="challengeTitle">Micro-Kindness Challenge</h2>
+        <p>Press <strong>New Challenge</strong> to get a small action you can try within 5 minutes. If you try it, press <em>Mark Tried</em> to save it to your log.</p>
+        <div id="challengeBox" class="card" role="region" aria-live="polite"></div>
+        <p><button id="newBtn">New Challenge</button>
+        <button id="markBtn" aria-pressed="false">Mark Tried</button></p>
+      </section>
+
+      <section id="storywall" class="card" aria-labelledby="storyTitle">
+        <h2 id="storyTitle">Story Wall</h2>
+        <p class="small">Share a short story (1–2 sentences) about a kindness you tried or witnessed. Stories encourage others.</p>
+        <label for="storyInput">Your story (max 300 chars)</label>
+        <textarea id="storyInput" rows="3" maxlength="300" placeholder="A short story..."></textarea>
+        <p><button id="addStoryBtn">Add story</button></p>
+        <div id="storiesList" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section id="mylogs" class="card" aria-labelledby="logsTitle">
+        <h2 id="logsTitle">My Logs</h2>
+        <p class="muted small">Saved attempts of challenges (stored locally in your browser).</p>
+        <div id="logs"></div>
+        <p><button id="clearLogs">Clear Logs</button></p>
+      </section>
+
+      <section class="card" aria-labelledby="resourcesTitle">
+        <h2 id="resourcesTitle">Resources & Citations</h2>
+        <ul class="small">
+          <li>Short research summaries and full citations are included in the submission write-up.</li>
+          <li>Accessibility: ARIA labels, keyboard navigation, and readable contrast.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="card small">
+  <p>Prototype built for H350 final project. Data stored only in your browser.</p>
+</footer>
+
+<script>
+(function(){
+  const challenges = [
+    "Write a one-sentence thank-you note to someone and send it.",
+    "Give a genuine compliment to the first person you meet today.",
+    "Offer to carry something or hold the door for someone.",
+    "Send a quick positive text to a friend you haven't spoken to recently.",
+    "Ask a coworker/classmate how they are and listen for at least 60 seconds.",
+    "Share a short encouraging message with someone who might need it.",
+    "Leave a positive note for a roommate or neighbor."
+  ];
+  const cbox = document.getElementById('challengeBox');
+  const newBtn = document.getElementById('newBtn');
+  const markBtn = document.getElementById('markBtn');
+  const logsDiv = document.getElementById('logs');
+  const clearBtn = document.getElementById('clearLogs');
+  const storyInput = document.getElementById('storyInput');
+  const addStoryBtn = document.getElementById('addStoryBtn');
+  const storiesList = document.getElementById('storiesList');
+
+  function randomChallenge(){
+    return challenges[Math.floor(Math.random()*challenges.length)];
+  }
+
+  function renderChallenge(text){
+    cbox.innerHTML = '<p class="muted small">Try this:</p><p tabindex="0">'+text+'</p>';
+    cbox.dataset.current = text;
+    markBtn.setAttribute('aria-pressed','false');
+  }
+
+  newBtn.addEventListener('click', function(){ renderChallenge(randomChallenge()); newBtn.focus(); });
+  markBtn.addEventListener('click', function(){
+    const text = cbox.dataset.current;
+    if(!text) return alert('Generate a challenge first.');
+    const tried = new Date().toISOString();
+    const logs = JSON.parse(localStorage.getItem('microkind-logs')||'[]');
+    logs.unshift({challenge:text, tried});
+    localStorage.setItem('microkind-logs', JSON.stringify(logs));
+    markBtn.setAttribute('aria-pressed','true');
+    renderLogs();
+  });
+
+  function renderLogs(){
+    const logs = JSON.parse(localStorage.getItem('microkind-logs')||'[]');
+    if(!logs.length){ logsDiv.innerHTML = '<p class="muted">No logs yet.</p>'; return; }
+    logsDiv.innerHTML = logs.map(l=>`<div class="log">${l.tried.split('T')[0]} — ${l.challenge}</div>`).join('');
+  }
+  clearBtn.addEventListener('click', function(){
+    if(confirm('Clear all logs?')){ localStorage.removeItem('microkind-logs'); renderLogs(); }
+  });
+
+  addStoryBtn.addEventListener('click', function(){
+    const txt = storyInput.value.trim();
+    if(!txt){ alert('Please write a short story first.'); return; }
+    const stories = JSON.parse(localStorage.getItem('microkind-stories')||'[]');
+    stories.unshift({text:txt, date:new Date().toISOString()});
+    localStorage.setItem('microkind-stories', JSON.stringify(stories));
+    storyInput.value='';
+    renderStories();
+  });
+
+  function renderStories(){
+    const stories = JSON.parse(localStorage.getItem('microkind-stories')||'[]');
+    if(!stories.length){ storiesList.innerHTML='<p class="muted">No stories yet.</p>'; return; }
+    storiesList.innerHTML = stories.map(s=>`<div class="story"><div class="muted small">${s.date.split('T')[0]}</div><div>${escapeHtml(s.text)}</div></div>`).join('');
+  }
+
+  function escapeHtml(txt){ return txt.replace(/[&<>"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];}); }
+
+  // initialize
+  renderChallenge(challenges[0]);
+  renderLogs();
+  renderStories();
+
+  // keyboard accessibility: support Enter on buttons
+  [newBtn, markBtn, addStoryBtn, clearBtn].forEach(b=>b.addEventListener('keyup', function(e){ if(e.key==='Enter'){ e.preventDefault(); b.click(); }}));
+})();
+</script>
+</body>
+</html>
